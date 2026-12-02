@@ -39,8 +39,15 @@ laravel turkiye:seed      # embedded provinces and districts into the database
 laravel turkiye:install   # optional: neighbourhoods and postal codes from PTT
 ```
 
-The `database` feature needs a database backend. It enables `database-sqlite` on `laravel-rust`; enable your own
-backend on `laravel-rust` in your application, or use this crate's `database-postgres` / `database-mysql` features.
+The `database` feature needs a database backend: the default `sqlite` feature, or `postgres` / `mysql`. A PostgreSQL
+application builds without SQLite:
+
+```toml
+laravel-turkiye = { version = "0.1", default-features = false, features = ["laravel", "postgres"] }
+```
+
+`laravel-rust` 0.1.4 does not compile its `database` feature without a backend, so one of the three must be on (or
+enable a backend on `laravel-rust` yourself).
 
 ## Configuration
 
@@ -128,8 +135,9 @@ source and source date (from the file name `pk_YYYYMMDD`, the option, or none), 
 ## Feature flags
 
 - `laravel` (default): config section and service provider.
-- `database` (default): tables, models, commands, queries, validation rules (enables SQLite on `laravel-rust`).
-- `database-postgres`, `database-mysql`: add that backend.
+- `database` (default): tables, models, commands, queries, validation rules (enables `laravel-rust/database`, no backend).
+- `sqlite` (default), `postgres`, `mysql`: `database` on that backend of `laravel-rust`. `database-postgres` and
+  `database-mysql` still work as aliases.
 - `--no-default-features`: the framework-independent core.
 
 ## Testing
