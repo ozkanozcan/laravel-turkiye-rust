@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-02
+
+First release.
+
+### Added
+
+- Embedded data: the 81 provinces (plate code, name, slug, region, area codes) and the 973 districts, with lookups by
+  plate code or name that ignore Turkish case and accents, region filters and JSON helpers for dependent dropdowns.
+- Turkish text helpers: `upper_tr`, `lower_tr`, `title_case_tr`, `ascii_fold`, `ascii_slug`, `search_key`, `cmp_tr`.
+- Postal code rule (five digits, first two are the plate code) and province/district consistency checks.
+- PTT list reader (`ptt` module): `.xlsx` or `.zip` with the columns il, ilçe, semt/bucak/belde, mahalle, posta kodu,
+  Turkish title casing, mapping onto the embedded ids and a report of unmatched names.
+- `laravel` feature: `TurkiyeServiceProvider` and `TurkiyeConfig` (`TURKIYE_PTT_URL`, `TURKIYE_PTT_TIMEOUT`,
+  `TURKIYE_PTT_MAX_BYTES`).
+- `database` feature: migrations for `provinces`, `districts`, `neighbourhoods` and `ptt_imports`, models, the
+  `turkiye:seed` and `turkiye:install` commands, query helpers and the `TurkishPostalCode` and `DistrictOfProvince`
+  validation rules.

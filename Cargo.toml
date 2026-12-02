@@ -1,0 +1,57 @@
+[package]
+name = "laravel-turkiye"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Turkish provinces, districts, neighbourhoods and postal codes (il, ilçe, mahalle, posta kodu) for Laravel Rust"
+repository = "https://github.com/ozkanozcan/laravel-turkiye-rust"
+documentation = "https://docs.rs/laravel-turkiye"
+readme = "README.md"
+keywords = ["laravel", "turkey", "address", "postal-code", "ozsuite"]
+categories = ["web-programming", "database"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "data/**",
+    "database/**",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[features]
+default = ["laravel", "database"]
+# The Laravel Rust integration: config section and service provider.
+laravel = ["dep:laravel-rust", "dep:tracing"]
+# Tables, models, migrations, the `turkiye:seed` and `turkiye:install` commands, query helpers and the validation rules.
+# The framework's `database` feature does not compile without a backend in 0.1.4, so this enables the SQLite backend (also
+# used by the tests). An application enables its own backend on `laravel-rust`.
+database = ["laravel", "laravel-rust/database-sqlite"]
+database-postgres = ["database", "laravel-rust/database-postgres"]
+database-mysql = ["database", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+calamine = { version = "0.39", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = { version = "0.1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+wiremock = "0.6"
+rust_xlsxwriter = "0.105"
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["database"]
