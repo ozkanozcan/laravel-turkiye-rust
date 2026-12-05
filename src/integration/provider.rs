@@ -17,6 +17,8 @@ use crate::integration::config::TurkiyeConfig;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct TurkiyeServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for TurkiyeServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
@@ -27,7 +29,7 @@ impl ServiceProvider for TurkiyeServiceProvider {
         app.singleton(async |app| Ok(app.config().section::<TurkiyeConfig>().clone()));
 
         #[cfg(feature = "database")]
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.discover(env!("CARGO_CRATE_NAME"));
     }
